@@ -8,3 +8,11 @@ greybox_tmp/
 *.bak
 *.vcd
 sim
+
+# Служебные файлы ModelSim для ЛР2
+/lr2/**/work/
+/lr2/**/transcript
+/lr2/**/*.wlf
+/lr2/**/*.vstf
+/lr2/**/apb_sim
+/lr2/**/.vscode/
