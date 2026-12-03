@@ -109,7 +109,9 @@ begin
   master.apb_read(p_device_offset + 32'hC, data_from_device);
   check(p_device_offset + 32'hC, NAME, data_from_device);
 
-  // пишем по адресу, которого нет - слейв должен выставить ошибку pslverr
+  // Пишем по смещению 0x10, которого нет в карте регистров. Ожидаемые
+  // сообщения об ошибке выводят слейв и мастер. Итоговый счётчик errors
+  // увеличивается только в check при несовпадении прочитанных данных.
   master.apb_write(p_device_offset + 32'h10, 32'h0);
 
   // итог
